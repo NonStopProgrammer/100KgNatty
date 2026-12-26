@@ -10,8 +10,16 @@ images/           placeholder images (replace these)
 videos/           create this folder and add tour.mp4
 ```
 
-## Coach section
-The "Meet your coach" section (`<!-- ============ 4b. COACH ============ -->` in `index.html`) uses Coach Aravindh's details from the 100KG NATTY site: Mr. Tamilnadu, ICN Bodybuilding Nationals, NASM CPT & CSCS, 10+ years, 500+ clients, Chennai, and his Instagram and YouTube links. His photo is `images/coach-portrait.webp`, a chest-up crop of the hero cut-out.
+## Information from the 100KG NATTY site
+The text and photos below were copied from the 100KG NATTY site and placed into the existing layout, with no new sections:
+- **Hero:** 500+ clients transformed and "Accepting new clients", plus the program tags.
+- **About:** Coach Aravindh's titles and philosophy, and the counters: 10+ years, 500+ clients, 4 signature programs, 100% natural.
+- **Services:** the Hypertrophy, Shred, Powerlifting and Contest prep programs with their photos (`images/program-*.webp`), plus 1:1 hybrid coaching.
+- **Why Roar:** evidence-based programming, the coach's credentials, Indian nutrition and support.
+- **Pricing:** Self guided ₹999, Hybrid 1:1 ₹3,499 and Elite prep ₹8,999, with each tier's features.
+- **Locations:** based in Navalur, Chennai, coaching clients worldwide.
+- **Call to action:** the free 15-minute video call.
+- **Footer:** coach@100kgnatty.com.
 
 ## Changing text
 Open `index.html` in any text editor. Each section is marked with a comment such as `<!-- ============ 5. PRICING ============ -->`. Edit the words between the tags.
@@ -44,14 +52,8 @@ Put your file in `images/`, then change the matching `src="images/…"` in `inde
 | File to replace | What to supply | Size |
 |---|---|---|
 | `hero-athlete.webp` | **Done: your athlete photo is in place.** To swap it later, use one person with the background removed (transparent PNG or WebP), cropped so the top of the image is the top of the hair, in warm orange light. | Portrait, about 860×1320 |
-| `coach-portrait.webp` | **Done:** chest-up cut-out of Coach Aravindh. Swap for another transparent portrait if you like. | about 860×820 |
 | `about-video.svg` | Wide shot of the gym interior, used as the video cover | 1600×800 |
-| `service-personal.svg` | A trainer coaching a client | 800×1000 |
-| `service-classes.svg` | A group class | 800×1000 |
-| `service-swim.svg` | A swimmer or the pool | 800×1000 |
-| `service-yoga.svg` | Meditation or yoga | 800×1000 |
-| `service-strength.svg` | Strength training | 800×1000 |
-| `service-recovery.svg` | Sauna, spa or recovery area | 800×1000 |
+| `service-personal.svg` | Coach Aravindh working one-on-one with a client (the 1:1 hybrid coaching card) | 800×1000 |
 | `why-us.svg` | An athlete training (battle ropes, lifting and so on) | 1000×1100 |
 | `videos/tour.mp4` | Your gym video for the "Watch video" buttons | 16:9 MP4 |
 

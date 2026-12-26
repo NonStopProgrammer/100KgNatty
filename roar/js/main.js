@@ -176,7 +176,7 @@ const closeModal = m => {
   if (lastFocus) lastFocus.focus();
 };
 $$('[data-open]').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.plan) $('#t-plan').textContent = `You picked ${b.dataset.plan}. Try it free for a week, no card needed.`;
+  if (b.dataset.plan) $('#t-plan').textContent = `You picked ${b.dataset.plan}. Coach Aravindh will review your goals and book a free 15-minute video call.`;
   openModal(b.dataset.open);
 }));
 $$('.modal').forEach(m => m.addEventListener('click', e => {
