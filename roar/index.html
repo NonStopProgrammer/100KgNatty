@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1013">
+<title>Roar gym</title>
+<meta name="claude:search" content="A dark, single-page website for Roar, a fitness gym, with an athlete who breaks out of the top of an orange-lit hero card and shifts in depth with the mouse, scroll or phone tilt. Visitors browse services in a swipeable carousel, open panels on why to choose the gym, meet the head coach, compare three membership plans, see a dotted world map of locations and request a free trial. Refracting liquid-glass panels, tight sentence-case type with grey second clauses, and soft blur-in animations, in the style of an Apple product page or premium fitness club landing page.">
+<meta name="description" content="Roar gym — expert trainers, premium equipment and classes for every level. Start your free week today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="images/hero-athlete.webp" fetchpriority="high">
+</head>
+<body>
+
+<!-- Icon set (used with <svg class="i"><use href="#i-name"/></svg>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4a1 1 0 0 0 1.5.9l9.6-6.2a1 1 0 0 0 0-1.8L10 4.9a1 1 0 0 0-1.5.9z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"/></g></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.4"/><path d="M3.5 19c.9-2.8 3-4.3 5.5-4.3s4.6 1.5 5.5 4.3M15 15c2.4-.4 4.4.9 5.3 3.4"/></g></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 15.5c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.3-2.5z" fill="currentColor"/></g></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.6 5 2.6-1.6-7.6"/></g></symbol>
+</svg>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="nav-in glass" data-lg>
+    <a href="#top" class="logo" aria-label="Roar home">
+      <span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l5 10-5 10M15.5 6l5 10-5 10M23 6l5 10-5 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Roar</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Roar</a>
+      <a href="#coach">Coach</a>
+      <a href="#plans">Pricing</a>
+      <a href="#locations">Locations</a>
+    </nav>
+    <button class="cta cta-sm" data-open="trial">Free trial<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="sheet glass" id="sheet">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#why">Why Roar</a><a href="#coach">Coach</a><a href="#plans">Pricing</a><a href="#locations">Locations</a>
+    <button class="cta" data-open="trial">Start your free week<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <div class="card">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-copy">
+        <h1 class="h-in">Push your limits <span class="m">with us</span></h1>
+        <p class="h-in">From your first session to your first podium. Expert coaching, serious equipment and a crew that shows up with you.</p>
+        <div class="row h-in">
+          <a href="#plans" class="cta">Join now<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          <button class="cta cta-glass" data-open="video"><span class="dot dot-l"><svg class="i"><use href="#i-play"/></svg></span>Watch video</button>
+        </div>
+        <div class="proof h-in">
+          <div class="avatars" aria-hidden="true"><i style="--h:22">J</i><i style="--h:12">A</i><i style="--h:32">S</i></div>
+          <p><b>1,700+</b> members · Rated 4.9</p>
+        </div>
+        <ul class="pills">
+          <li class="glass-c"><span><svg class="i"><use href="#i-person"/></svg></span>Personal training</li>
+          <li class="glass-c"><span><svg class="i"><use href="#i-dumbbell"/></svg></span>Strength</li>
+          <li class="glass-c"><span><svg class="i"><use href="#i-group"/></svg></span>Group classes</li>
+          <li class="glass-c"><span><svg class="i"><use href="#i-wave"/></svg></span>Swimming</li>
+          <li class="glass-c"><span><svg class="i"><use href="#i-heart"/></svg></span>Cardio</li>
+          <li class="glass-c"><span><svg class="i"><use href="#i-bolt"/></svg></span>Functional</li>
+        </ul>
+      </div>
+    </div>
+    <!-- HERO ATHLETE: transparent cut-out (images/hero-athlete.webp, 857×1316) -->
+    <img class="athlete" src="images/hero-athlete.webp" alt="Coach Aravindh in sunglasses and black joggers, lit in orange" width="857" height="1316" fetchpriority="high" decoding="async">
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section class="sec rv-sec" id="about">
+  <div class="head">
+    <p class="eyebrow rv">About Roar</p>
+    <h2 class="rv">Your fitness journey <span class="m">starts here</span></h2>
+    <p class="lead rv">We help you unlock your full potential with top-tier equipment, expert trainers and a community that keeps you coming back.</p>
+  </div>
+  <div class="stats">
+    <div class="rv"><b data-count="12" data-suffix="+">0</b><span>Years of excellence</span></div>
+    <div class="rv"><b data-count="27" data-suffix="K+">0</b><span>Members</span></div>
+    <div class="rv"><b data-count="60" data-suffix="+">0</b><span>Weekly classes</span></div>
+    <div class="rv"><b data-count="117" data-suffix="">0</b><span>Expert trainers</span></div>
+  </div>
+  <button class="video-thumb rv" data-open="video" aria-label="Play the gym tour video">
+    <!-- REPLACE: gym interior photo, wide 2:1 -->
+    <img src="images/about-video.svg" alt="" loading="lazy" width="1600" height="800">
+    <span class="play glass" data-lg><svg class="i"><use href="#i-play"/></svg></span>
+    <span class="vt-label glass-c">Tour the gym · 1:24</span>
+  </button>
+</section>
+
+<!-- ============ 3. SERVICES ============ -->
+<section class="sec rv-sec" id="services">
+  <div class="split">
+    <div class="head">
+      <p class="eyebrow rv">Services</p>
+      <h2 class="rv">Unleash your potential <span class="m">with training built around you</span></h2>
+      <p class="lead rv">One-on-one coaching, high-energy classes and recovery sessions, all under one roof.</p>
+    </div>
+    <div class="arrows rv">
+      <button class="circle glass" id="prev" aria-label="Previous service"><svg class="i"><use href="#i-left"/></svg></button>
+      <button class="circle glass" id="next" aria-label="Next service"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="track rv" id="track">
+    <!-- REPLACE: each service photo, portrait 4:5 -->
+    <a class="svc" href="#plans"><img src="images/service-personal.svg" alt="Trainer coaching a client"><span class="cap glass" data-lg><b>Personal training</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+    <a class="svc" href="#plans"><img src="images/service-classes.svg" alt="Group fitness class"><span class="cap glass" data-lg><b>Fitness classes</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+    <a class="svc" href="#plans"><img src="images/service-swim.svg" alt="Swimmer in the pool"><span class="cap glass" data-lg><b>Swim training</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+    <a class="svc" href="#plans"><img src="images/service-yoga.svg" alt="Meditation and yoga session"><span class="cap glass" data-lg><b>Meditation &amp; yoga</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+    <a class="svc" href="#plans"><img src="images/service-strength.svg" alt="Strength and conditioning"><span class="cap glass" data-lg><b>Strength &amp; conditioning</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+    <a class="svc" href="#plans"><img src="images/service-recovery.svg" alt="Recovery and spa area"><span class="cap glass" data-lg><b>Recovery &amp; spa</b><span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>
+  </div>
+</section>
+
+<!-- ============ 4. WHY CHOOSE US ============ -->
+<section class="sec rv-sec" id="why">
+  <div class="head">
+    <p class="eyebrow rv">Why Roar</p>
+    <h2 class="rv">Why choose us <span class="m">for your fitness journey</span></h2>
+  </div>
+  <div class="why">
+    <!-- REPLACE: athlete training photo, portrait -->
+    <div class="why-img rv"><img src="images/why-us.svg" alt="Athlete training with battle ropes" loading="lazy"></div>
+    <div class="acc" id="acc">
+      <div class="item glass rv">
+        <button aria-expanded="false"><span>State-of-the-art equipment</span><span class="chev"><svg class="i"><use href="#i-down"/></svg></span></button>
+        <div class="body"><p>The latest strength racks, cardio machines and functional rigs, maintained daily, so every session runs smoothly and safely.</p></div>
+      </div>
+      <div class="item glass rv open">
+        <button aria-expanded="true"><span>Expert trainers</span><span class="chev"><svg class="i"><use href="#i-down"/></svg></span></button>
+        <div class="body"><p>Certified coaches guide you every step of the way, with personalised plans and honest feedback. They keep your training safe, effective and moving forward.</p></div>
+      </div>
+      <div class="item glass rv">
+        <button aria-expanded="false"><span>A wide range of classes</span><span class="chev"><svg class="i"><use href="#i-down"/></svg></span></button>
+        <div class="body"><p>HIIT, spin, boxing, yoga and mobility: 60 classes a week for every level, from first-timers to competitors.</p></div>
+      </div>
+      <div class="item glass rv">
+        <button aria-expanded="false"><span>A welcoming community</span><span class="chev"><svg class="i"><use href="#i-down"/></svg></span></button>
+        <div class="body"><p>Train alongside people who cheer you on. Monthly challenges, social runs and member events keep you motivated.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4b. COACH ============ -->
+<!-- Coach details come from the 100KG NATTY site: name, titles, credentials, experience, location and social links -->
+<section class="sec rv-sec" id="coach">
+  <div class="coach">
+    <div class="coach-card rv">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="images/coach-portrait.webp" alt="Coach Aravindh, natural bodybuilder, in sunglasses" width="857" height="815" loading="lazy">
+      <span class="tag glass-c t1"><svg class="i"><use href="#i-award"/></svg>Mr. Tamilnadu</span>
+      <span class="tag glass-c t2"><svg class="i"><use href="#i-award"/></svg>ICN Bodybuilding Nationals</span>
+    </div>
+    <div class="coach-text">
+      <p class="eyebrow rv">Head coach</p>
+      <h2 class="rv">Coach Aravindh <span class="m">natural bodybuilder</span></h2>
+      <p class="creds rv">NASM Certified Personal Trainer &amp; CSCS · Chennai, Tamil Nadu</p>
+      <blockquote class="rv">“I don't believe in quick fixes or cookie-cutter plans. My philosophy is built on the foundation of biomechanics, progressive overload and nutritional science.”</blockquote>
+      <p class="lead rv">Whether you're an athlete chasing your next personal best or someone reclaiming their health, Aravindh builds the roadmap with you, and adjusts it as fast as your body changes.</p>
+      <div class="coach-stats rv">
+        <div><b>10+</b><span>Years coaching</span></div>
+        <div><b>500+</b><span>Clients transformed</span></div>
+        <div><b>100%</b><span>Natural, evidence based</span></div>
+      </div>
+      <ul class="pills pills-dark rv">
+        <li class="glass-c"><span><svg class="i"><use href="#i-person"/></svg></span>1:1 hybrid coaching</li>
+        <li class="glass-c"><span><svg class="i"><use href="#i-dumbbell"/></svg></span>Hypertrophy</li>
+        <li class="glass-c"><span><svg class="i"><use href="#i-bolt"/></svg></span>Strength &amp; powerlifting</li>
+        <li class="glass-c"><span><svg class="i"><use href="#i-heart"/></svg></span>Shred</li>
+        <li class="glass-c"><span><svg class="i"><use href="#i-award"/></svg></span>Contest prep</li>
+      </ul>
+      <div class="row rv">
+        <button class="cta" data-open="trial" data-plan="1:1 coaching with Aravindh">Train with Aravindh<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+        <a class="circle glass" href="https://www.instagram.com/trainwitharavindh" target="_blank" rel="noopener" aria-label="Coach Aravindh on Instagram"><svg class="i"><use href="#i-insta"/></svg></a>
+        <a class="circle glass" href="https://www.youtube.com/@aravindhanbusekar2528" target="_blank" rel="noopener" aria-label="Coach Aravindh on YouTube"><svg class="i"><use href="#i-yt"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PRICING ============ -->
+<section class="sec rv-sec" id="plans">
+  <div class="head center">
+    <p class="eyebrow rv">Pricing</p>
+    <h2 class="rv">Flexible plans <span class="m">for every goal</span></h2>
+    <p class="lead rv">Cancel any time. Every plan starts with a free week.</p>
+  </div>
+  <div class="plans">
+    <article class="plan glass rv" data-lg>
+      <h3>Basic</h3>
+      <p class="note">Essentials for regular workouts</p>
+      <p class="price"><b>$25</b><span>/ month</span></p>
+      <ul><li><svg class="i"><use href="#i-check"/></svg>Unlimited gym access</li><li><svg class="i"><use href="#i-check"/></svg>1 group class a month</li><li><svg class="i"><use href="#i-check"/></svg>Relaxation areas</li></ul>
+      <button class="cta cta-glass wide" data-open="trial" data-plan="Basic">Get started<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </article>
+    <article class="plan plan-hot rv">
+      <span class="badge glass-c">Most chosen</span>
+      <h3>Standard</h3>
+      <p class="note">Everything for complete training</p>
+      <p class="price"><b>$35</b><span>/ month</span></p>
+      <ul><li><svg class="i"><use href="#i-check"/></svg>Unlimited gym access</li><li><svg class="i"><use href="#i-check"/></svg>3 group classes a month</li><li><svg class="i"><use href="#i-check"/></svg>Relaxation areas and sauna</li></ul>
+      <button class="cta cta-light wide" data-open="trial" data-plan="Standard">Get started<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </article>
+    <article class="plan glass rv" data-lg>
+      <h3>Premium</h3>
+      <p class="note">The full Roar experience</p>
+      <p class="price"><b>$45</b><span>/ month</span></p>
+      <ul><li><svg class="i"><use href="#i-check"/></svg>Unlimited gym access</li><li><svg class="i"><use href="#i-check"/></svg>Unlimited group classes</li><li><svg class="i"><use href="#i-check"/></svg>2 personal training sessions a month</li><li><svg class="i"><use href="#i-check"/></svg>Relaxation areas, sauna and pool</li></ul>
+      <button class="cta cta-glass wide" data-open="trial" data-plan="Premium">Get started<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 6. LOCATIONS ============ -->
+<section class="sec rv-sec" id="locations">
+  <div class="split">
+    <div class="head">
+      <p class="eyebrow rv">Locations</p>
+      <h2 class="rv">Fitness centers <span class="m">around the world</span></h2>
+      <p class="lead rv">Wherever you are, there's a Roar nearby. One membership opens every door.</p>
+    </div>
+    <div class="big rv"><b data-count="23" data-suffix="+">0</b><span>Countries</span></div>
+  </div>
+  <div class="map rv" id="map">
+    <img src="images/world-dots.svg" alt="World map showing Roar gym locations" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ 7. CALL TO ACTION ============ -->
+<section class="sec rv-sec" id="cta">
+  <div class="fin glass rv">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2>Ready to grow? <span class="m">Your first week is on us.</span></h2>
+    <p>Try every class, every machine and every coach for seven days. No card needed.</p>
+    <button class="cta" data-open="trial">Get your free week<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+  </div>
+</section>
+</main>
+
+<!-- ============ 8. FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-in">
+    <a href="#top" class="logo" aria-label="Roar home">
+      <span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l5 10-5 10M15.5 6l5 10-5 10M23 6l5 10-5 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Roar</span>
+    </a>
+    <nav aria-label="Footer"><a href="#coach">Coach</a><a href="#services">Services</a><a href="#plans">Pricing</a><a href="#about">About</a><a href="#locations">Locations</a></nav>
+    <div class="contact">
+      <a class="soc" href="https://www.instagram.com/trainwitharavindh" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-insta"/></svg></a>
+      <a class="soc" href="https://www.youtube.com/@aravindhanbusekar2528" target="_blank" rel="noopener" aria-label="YouTube"><svg class="i"><use href="#i-yt"/></svg></a>
+      <a href="mailto:hello@roar.fit">hello@roar.fit</a>
+      <button class="cta cta-glass cta-sm" data-open="trial">Contact us<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </div>
+  </div>
+  <small>© <span id="yr">2026</span> Roar. All rights reserved.</small>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="m-video" role="dialog" aria-modal="true" aria-label="Gym tour video">
+  <div class="panel glass" data-lg>
+    <button class="x glass-c" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+    <!-- REPLACE: put your video at videos/tour.mp4 (or change src) -->
+    <video id="vid" controls playsinline preload="none" poster="images/about-video.svg"><source src="videos/tour.mp4" type="video/mp4"></video>
+  </div>
+</div>
+<div class="modal" id="m-trial" role="dialog" aria-modal="true" aria-labelledby="t-title">
+  <div class="panel glass form-panel" data-lg>
+    <button class="x glass-c" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+    <h3 id="t-title">Start your free week</h3>
+    <p class="muted" id="t-plan">No card needed. We'll set up your first visit.</p>
+    <form id="trial-form">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <button class="cta wide" type="submit">Claim free week<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </form>
+    <p class="done" id="t-done" hidden></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
