@@ -40,11 +40,16 @@ const hx = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255);
 async function load() {
   const r = await fetch(stage.dataset.model);
   if (!r.ok) throw Error(r.status);
-  const total = +r.headers.get('content-length') || 2.12e6;
+  const total = +stage.dataset.size || +r.headers.get('content-length') || 2.9e6;
   const rd = r.body.getReader(), chunks = [];
   let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; bar.style.transform = `scaleX(${Math.min(got / total, 1)})`; }
   let b = new Uint8Array(got); { let o = 0; for (const c of chunks) { b.set(c, o); o += c.length; } }
+  if (b[0] === 0x22) { /* JSON string of base64: the host serves .json as a page file */
+    const s = atob(JSON.parse(new TextDecoder().decode(b)));
+    b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  }
   if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const n = new DataView(b.buffer).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), o = 4 + n;
   let base = 0;
