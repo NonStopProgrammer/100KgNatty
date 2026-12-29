@@ -25,7 +25,9 @@ The text and photos below were copied from the 100KG NATTY site and placed into 
 The "Exercises" section sits between Why Roar and Pricing. It has a front and back body map, 18 muscles and 89 exercises, each with a drawing, how-to text and an equipment tag (At home, Dumbbells, Gym). Each muscle also lists its parts, a stretch and common mistakes.
 - **Text and lists:** `js/exercises.js`. `EX` holds the exercises as `id: [name, how-to, equipment]`, where equipment is `h`, `d` or `g`. `MUS` holds the muscles, with `ex` listing exercise ids.
 - **Drawings:** `images/ex/<id>.webp`, transparent line art in cream, showing the start and finish positions. To replace one, keep the same id and use a transparent WebP about 720×260.
-- **Body map shapes and behaviour:** `js/guide.js`. Styles are under `/* Exercise guide */` in `css/style.css`.
+- **3D body:** `js/body3d.js` draws a real anatomy model (`models/body.bin`, about 2 MB, loaded only when the visitor nears the section) with three.js (`js/vendor/`). Drag to turn it, tap a muscle to open its guide, and use the buttons to turn it around or see the whole body. `GROUPS` at the top of the file says which parts of the model belong to each muscle, and the camera angle and zoom for each.
+- If a browser has no WebGL, or the model fails to load, the flat body map from `js/guide.js` is shown instead. Styles are under `/* Exercise guide */` in `css/style.css`.
+- The 3D body is Z-Anatomy (based on BodyParts3D), as packed by bodyguide.tech, all CC BY-SA 4.0, recoloured for Roar. three.js is MIT.
 - The drawings come from the Everkinetic project (github.com/everkinetic/data, CC BY-SA 4.0), recoloured for the dark theme. The credit line under the section is required by that licence, so keep it if you keep the drawings.
 
 ## Changing text

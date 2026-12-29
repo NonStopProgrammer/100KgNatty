@@ -39,7 +39,7 @@ const fig = (list, dx, label) => `<g transform="translate(${dx} 0)">
   <ellipse cx="100" cy="30" rx="17" ry="21" class="head"/>
   ${list.map(([m, d]) => `<path d="${d}" class="mu" data-m="${m}"/><path d="${d}" class="mu" data-m="${m}" transform="${MIR}"/>`).join('')}
   <text x="100" y="446" class="lbl">${label}</text></g>`;
-const map = root.querySelector('.xg-map svg');
+const map = root.querySelector('.xg-map svg.flat');
 map.innerHTML = `<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#e2440f"/></linearGradient>
   <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${fig(FRONT, 0, 'Front')}${fig(BACK, 210, 'Back')}`;
@@ -98,7 +98,10 @@ const select = (id, scroll) => {
     if (on && scroll) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   });
   render();
+  window.RoarGuide.current = id;
+  window.RoarBody?.select(id);
 };
+window.RoarGuide = { select, current: null };
 
 map.addEventListener('click', e => { const p = e.target.closest('.mu'); if (p) select(p.dataset.m, true); });
 map.addEventListener('pointerover', e => {

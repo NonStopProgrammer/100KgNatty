@@ -263,7 +263,28 @@ form .cta{margin-top:8px}
 .xg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px;margin-top:52px;padding:10px;border-radius:40px;align-items:start}
 .xg-side{position:sticky;top:96px;padding:22px 16px 18px;border-radius:32px;background:radial-gradient(70% 60% at 50% 40%,rgba(255,90,31,.16),transparent 70%),rgba(0,0,0,.22);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.xg-map svg{display:block;width:100%;max-width:440px;height:auto;margin:auto;overflow:visible}
+.xg-map{position:relative}
+.xg-map svg.flat{display:block;width:100%;max-width:440px;height:auto;margin:auto;overflow:visible;transition:opacity .6s}
+.xg-map canvas,.xg-load,.xg-tools,.xg-hint,.xg-tip{display:none}
+.xg-map.webgl{height:min(640px,72vh);margin:-22px -16px 0;border-radius:32px 32px 0 0;overflow:hidden}
+.xg-map.webgl canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none;opacity:0;transform:scale(.96);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
+.xg-map.webgl canvas.grab{cursor:grabbing}
+.xg-map.webgl canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent-hi)}
+.xg-map.webgl svg.flat{position:absolute;inset:22px 16px auto;width:calc(100% - 32px);opacity:.25;pointer-events:none}
+.xg-map.webgl .xg-load{display:grid;gap:10px;justify-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 13px var(--f);color:var(--ink2)}
+.xg-load i{display:block;width:120px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent-hi),var(--accent));transform-origin:left;transform:scaleX(0);transition:transform .2s;box-shadow:0 0 12px rgba(255,90,31,.6)}
+.xg-map.ready canvas{opacity:1;transform:none}
+.xg-map.ready svg.flat,.xg-map.ready .xg-load,.xg-map.failed .xg-load{display:none}
+.xg-map.failed canvas{display:none}
+.xg-map.failed svg.flat{opacity:1;pointer-events:auto}
+.xg-map.ready .xg-tools{display:flex;z-index:3;gap:6px;position:absolute;right:14px;top:14px}
+.xg-tools button{width:40px;height:40px;display:grid;place-items:center;color:var(--ink2);transition:color .3s,transform .5s var(--soft)}
+.xg-tools button:hover{color:var(--ink)}
+.xg-tools button:active{transform:scale(.9)}
+.xg-tools button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.xg-map.ready .xg-hint{display:block;position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font:500 12.5px var(--f);color:var(--ink3);pointer-events:none}
+.xg-map.ready .xg-tip{display:block;position:absolute;z-index:3;left:14px;top:-34px;padding:7px 11px;border-radius:999px;font:600 12.5px/1 var(--f);color:#fff;background:rgba(20,20,24,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.xg-map.ready .xg-tip.on{opacity:1}
 .sil{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.1);stroke-width:1}
 .head{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.12)}
 .mu{fill:rgba(255,255,255,.11);stroke:rgba(15,16,19,.9);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .35s,opacity .35s}
@@ -358,7 +379,8 @@ form .cta{margin-top:8px}
   .why-img{aspect-ratio:16/10}
   .xg{grid-template-columns:minmax(0,1fr)}
   .xg-side{position:static}
-  .xg-map svg{max-width:360px}
+  .xg-map svg.flat{max-width:360px}
+  .xg-map.webgl{height:min(560px,70vh)}
 }
 /* ---------- Phone ---------- */
 @media (max-width:700px){
@@ -390,6 +412,7 @@ form .cta{margin-top:8px}
   .fin{padding:64px 20px;border-radius:34px}
   .xg{padding:6px;border-radius:32px;margin-inline:-6px}
   .xg-side{padding:16px 8px 14px;border-radius:28px}
+  .xg-map.webgl{height:460px;margin:-16px -8px 0;border-radius:28px 28px 0 0}
   .xg-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:14px -8px 0;padding:0 8px 4px;scrollbar-width:none}
   .chip{flex:none}
   .xg-info{padding:20px 12px 14px;min-height:0}
