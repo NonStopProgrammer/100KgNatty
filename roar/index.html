@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1013">
 <title>Roar gym</title>
-<meta name="claude:search" content="A dark, single-page website for Roar, a fitness gym, with an athlete who breaks out of the top of an orange-lit hero card and shifts in depth with the mouse, scroll or phone tilt. Visitors browse services in a swipeable carousel, open panels on why to choose the gym, compare three membership plans, see a dotted world map of clients and request a free trial. Refracting liquid-glass panels, tight sentence-case type with grey second clauses, and soft blur-in animations, in the style of an Apple product page or premium fitness club landing page.">
+<meta name="claude:search" content="A dark, single-page website for Roar, a fitness gym, with an athlete who breaks out of the top of an orange-lit hero card and shifts in depth with the mouse, scroll or phone tilt. Visitors browse services in a swipeable carousel, open panels on why to choose the gym, explore an exercise guide by tapping muscles on a body map, compare three membership plans, see a dotted world map of clients and request a free trial. Refracting liquid-glass panels, tight sentence-case type with grey second clauses, and soft blur-in animations, in the style of an Apple product page or premium fitness club landing page.">
 <meta name="description" content="Roar gym — expert trainers, premium equipment and classes for every level. Start your free week today.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#why">Why Roar</a>
+      <a href="#exercises">Exercises</a>
       <a href="#plans">Pricing</a>
       <a href="#locations">Locations</a>
     </nav>
@@ -51,7 +52,7 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
   <div class="sheet glass" id="sheet">
-    <a href="#about">About</a><a href="#services">Services</a><a href="#why">Why Roar</a><a href="#plans">Pricing</a><a href="#locations">Locations</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#why">Why Roar</a><a href="#exercises">Exercises</a><a href="#plans">Pricing</a><a href="#locations">Locations</a>
     <button class="cta" data-open="trial">Start your free week<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
   </div>
 </header>
@@ -163,6 +164,24 @@
   </div>
 </section>
 
+<!-- ============ 4b. EXERCISE GUIDE ============ -->
+<!-- Content: js/exercises.js · Map and details: js/guide.js · Drawings: images/ex/ -->
+<section class="sec rv-sec" id="exercises">
+  <div class="head">
+    <p class="eyebrow rv">Exercise guide</p>
+    <h2 class="rv">Train every muscle <span class="m">the right way</span></h2>
+    <p class="lead rv">Tap a muscle to see what it does, the exercises that build it at home, with dumbbells or in the gym, a stretch, and the mistakes to avoid.</p>
+  </div>
+  <div class="xg glass rv" id="xg">
+    <div class="xg-side">
+      <div class="xg-map"><svg viewBox="0 0 410 456" role="img" aria-label="Body map. Choose a muscle below or tap it on the figure."></svg></div>
+      <div class="xg-chips" role="group" aria-label="Muscles"></div>
+    </div>
+    <div class="xg-info" aria-live="polite"></div>
+  </div>
+  <p class="credit rv">Exercise drawings: <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, CC BY-SA 4.0, recoloured. For guidance only; check with a professional if you have an injury.</p>
+</section>
+
 <!-- ============ 5. PRICING ============ -->
 <section class="sec rv-sec" id="plans">
   <div class="head center">
@@ -229,7 +248,7 @@
       <span class="logo-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l5 10-5 10M15.5 6l5 10-5 10M23 6l5 10-5 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span>Roar</span>
     </a>
-    <nav aria-label="Footer"><a href="#services">Services</a><a href="#plans">Pricing</a><a href="#about">About</a><a href="#locations">Locations</a></nav>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#exercises">Exercises</a><a href="#plans">Pricing</a><a href="#about">About</a><a href="#locations">Locations</a></nav>
     <div class="contact">
       <a href="mailto:coach@100kgnatty.com">coach@100kgnatty.com</a>
       <button class="cta cta-glass cta-sm" data-open="trial">Contact us<span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></button>
@@ -262,5 +281,7 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/guide.js"></script>
 </body>
 </html>

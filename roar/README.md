@@ -21,6 +21,13 @@ The text and photos below were copied from the 100KG NATTY site and placed into 
 - **Call to action:** the free 15-minute video call.
 - **Footer:** coach@100kgnatty.com.
 
+## Exercise guide
+The "Exercises" section sits between Why Roar and Pricing. It has a front and back body map, 18 muscles and 89 exercises, each with a drawing, how-to text and an equipment tag (At home, Dumbbells, Gym). Each muscle also lists its parts, a stretch and common mistakes.
+- **Text and lists:** `js/exercises.js`. `EX` holds the exercises as `id: [name, how-to, equipment]`, where equipment is `h`, `d` or `g`. `MUS` holds the muscles, with `ex` listing exercise ids.
+- **Drawings:** `images/ex/<id>.webp`, transparent line art in cream, showing the start and finish positions. To replace one, keep the same id and use a transparent WebP about 720×260.
+- **Body map shapes and behaviour:** `js/guide.js`. Styles are under `/* Exercise guide */` in `css/style.css`.
+- The drawings come from the Everkinetic project (github.com/everkinetic/data, CC BY-SA 4.0), recoloured for the dark theme. The credit line under the section is required by that licence, so keep it if you keep the drawings.
+
 ## Changing text
 Open `index.html` in any text editor. Each section is marked with a comment such as `<!-- ============ 5. PRICING ============ -->`. Edit the words between the tags.
 - **Two-tone headings:** the grey second half of a heading is wrapped in `<span class="m">…</span>`, for example `Flexible plans <span class="m">for every goal</span>`. Move the span to change which words are grey.
